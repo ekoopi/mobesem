@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eKOOP Giriş</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        .content {
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+        }
+
+        h2 { color: #005aab; margin-bottom: 40px; font-size: 22px; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px 0;
+            margin: 15px 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-sizing: border-box; /* Butonların aynı boyutta kalmasını sağlar */
+            transition: 0.3s;
+        }
+
+        .btn-open { background-color: #28a745; color: white; } /* Yeşil */
+        .btn-store { background-color: #005aab; color: white; } /* Mavi */
+        
+        .btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        .footer-logo {
+            position: fixed;
+            bottom: 30px;
+            width: 140px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <h2>eKOOP Erişim Paneli</h2>
+        
+        <button onclick="tryOpenApp()" class="btn btn-open">Uygulamayı Aç</button>
+        <a href="#" id="storeLink" class="btn btn-store">Mağazadan Yükle</a>
+    </div>
+
+    <img src="https://i.hizliresim.com/irkbnuz.png" alt="eKOOP Logo" class="footer-logo">
+
+    <script>
+        function tryOpenApp() {
+            var ua = navigator.userAgent.toLowerCase();
+            if (ua.indexOf("android") > -1) {
+                window.location.href = "intent://#Intent;scheme=ibbceptrafik;package=tr.gov.ibb.ibbceptrafik;end";
+            } else if (/iphone|ipad|ipod/.test(ua)) {
+                window.location.href = "ibbceptrafik://";
+            }
+        }
+
+        var storeLink = document.getElementById("storeLink");
+        var ua = navigator.userAgent.toLowerCase();
+        storeLink.href = (ua.indexOf("android") > -1) ? 
+            "https://play.google.com/store/apps/details?id=tr.gov.ibb.ibbceptrafik" : 
+            "https://apps.apple.com/tr/app/ibb-ceptrafik/id487589397";
+    </script>
+</body>
+</html>
